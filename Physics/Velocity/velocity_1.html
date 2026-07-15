@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Motion Challenge - Velocity (Desktop)</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&amp;family=Nunito+Sans:wght@400;700;800&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 48;
+        }
+        .bouncy-shadow {
+            box-shadow: 0 4px 0 0 rgba(0, 87, 191, 1);
+        }
+        .bouncy-shadow-surface {
+            box-shadow: 0 4px 0 0 rgba(228, 226, 222, 1);
+        }
+        .active-key:active {
+            transform: translateY(4px);
+            box-shadow: none;
+        }
+        @keyframes slideTrack {
+            from { background-position: 0 0; }
+            to { background-position: -200% 0; }
+        }
+        .track-animate {
+            animation: slideTrack 10s linear infinite;
+        }
+        .car-bounce {
+            animation: bounce 0.5s ease-in-out infinite alternate;
+        }
+        @keyframes bounce {
+            from { transform: translateY(0); }
+            to { transform: translateY(-4px); }
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface": "#fbf9f8",
+                        "secondary-container": "#ff8a00",
+                        "tertiary-container": "#008735",
+                        "on-error-container": "#93000a",
+                        "secondary": "#914c00",
+                        "on-surface-variant": "#414754",
+                        "surface-variant": "#e4e2e2",
+                        "background": "#fbf9f8",
+                        "primary-fixed-dim": "#aec6ff",
+                        "surface-tint": "#005ac4",
+                        "on-surface": "#1b1c1c",
+                        "surface-container-highest": "#e4e2e2",
+                        "outline": "#727786",
+                        "primary-fixed": "#d8e2ff",
+                        "error-container": "#ffdad6",
+                        "secondary-fixed": "#ffdcc4",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-low": "#f5f3f3",
+                        "on-tertiary-container": "#f7fff2",
+                        "on-tertiary-fixed": "#002108",
+                        "on-primary-container": "#fefcff",
+                        "on-primary-fixed-variant": "#004396",
+                        "outline-variant": "#c1c6d7",
+                        "primary": "#0057bf",
+                        "secondary-fixed-dim": "#ffb77f",
+                        "surface-container": "#efeded",
+                        "on-secondary-fixed": "#2f1500",
+                        "surface-bright": "#fbf9f8",
+                        "inverse-primary": "#aec6ff",
+                        "tertiary-fixed-dim": "#3ce36a",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "inverse-surface": "#303030",
+                        "primary-container": "#026fef",
+                        "surface-dim": "#dbd9d9",
+                        "on-primary": "#ffffff",
+                        "on-background": "#1b1c1c",
+                        "surface-container-high": "#eae8e7",
+                        "inverse-on-surface": "#f2f0f0",
+                        "tertiary-fixed": "#69ff87",
+                        "on-primary-fixed": "#001a42",
+                        "error": "#ba1a1a",
+                        "tertiary": "#006b29",
+                        "on-error": "#ffffff",
+                        "on-secondary-container": "#613100",
+                        "on-secondary-fixed-variant": "#6f3900",
+                        "on-tertiary-fixed-variant": "#00531e"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xs": "4px",
+                        "container-margin": "20px",
+                        "xl": "64px",
+                        "md": "24px",
+                        "lg": "40px",
+                        "base": "8px",
+                        "gutter": "16px",
+                        "sm": "12px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Quicksand"],
+                        "body-md": ["Nunito Sans"],
+                        "headline-lg": ["Quicksand"],
+                        "headline-xl": ["Quicksand"],
+                        "label-bold": ["Nunito Sans"],
+                        "button-text": ["Quicksand"],
+                        "body-lg": ["Nunito Sans"],
+                        "headline-lg-mobile": ["Quicksand"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
+                        "headline-xl": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "label-bold": ["14px", {"lineHeight": "16px", "fontWeight": "800"}],
+                        "button-text": ["18px", {"lineHeight": "24px", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "headline-lg-mobile": ["28px", {"lineHeight": "34px", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            min-height: 100vh;
+        }
+        @media (min-width: 1024px) {
+            .main-content {
+                display: grid;
+                grid-template-columns: 1fr 400px;
+                gap: 24px;
+                height: calc(100vh - 180px);
+            }
+            .sidebar {
+                overflow-y: auto;
+                height: 100%;
+            }
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col font-body-md overflow-x-hidden">
+<!-- Top Navigation Bar -->
+<header class="bg-background text-primary font-headline-md text-headline-md w-full border-b-4 border-surface-variant shadow-[0_4px_0_0_rgba(228,226,222,1)] flex justify-between items-center px-container-margin py-sm z-50">
+<div class="flex items-center gap-base">
+<button class="material-symbols-outlined hover:translate-y-[2px] transition-all active:translate-y-[4px]">menu</button>
+<span class="font-headline-xl text-headline-xl text-primary">Motion Challenge</span>
+</div>
+<!-- Expanded Stats for Desktop -->
+<div class="hidden lg:flex items-center gap-xl bg-surface-container px-lg py-xs rounded-full border-2 border-surface-variant">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-error" style="font-variation-settings: 'FILL' 1;">favorite</span>
+<div class="flex flex-col">
+<span class="text-[10px] uppercase font-bold text-on-surface-variant">Hearts</span>
+<span class="font-label-bold text-label-bold text-on-surface leading-tight">3 / 5</span>
+</div>
+</div>
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">stars</span>
+<div class="flex flex-col">
+<span class="text-[10px] uppercase font-bold text-on-surface-variant">Gems</span>
+<span class="font-label-bold text-label-bold text-on-surface leading-tight">1,250</span>
+</div>
+</div>
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-tertiary" style="font-variation-settings: 'FILL' 1;">bolt</span>
+<div class="flex flex-col">
+<span class="text-[10px] uppercase font-bold text-on-surface-variant">XP</span>
+<span class="font-label-bold text-label-bold text-on-surface leading-tight">15,400</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-md">
+<!-- Mobile Stats (Visible only on mobile/tablet) -->
+<div class="lg:hidden flex items-center gap-md">
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-error" style="font-variation-settings: 'FILL' 1;">favorite</span>
+<span class="font-label-bold text-label-bold text-on-surface">3</span>
+</div>
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">stars</span>
+<span class="font-label-bold text-label-bold text-on-surface">1,250</span>
+</div>
+</div>
+<button class="material-symbols-outlined hover:translate-y-[2px] transition-all active:translate-y-[4px]">account_circle</button>
+</div>
+</header>
+<main class="flex-grow container mx-auto px-container-margin py-md max-w-[1400px]">
+<!-- Unified Progress & Header Section -->
+<div class="mb-lg flex flex-col md:flex-row md:items-center justify-between gap-md">
+<div class="flex flex-col">
+<h1 class="font-headline-lg text-headline-lg text-on-surface uppercase tracking-tight">Level 5: Velocity</h1>
+<p class="font-body-md text-on-surface-variant" id="lessonSubtitle">Kinematics Unit • Lesson 4 of 5 • Question 1 of 6</p>
+</div>
+<div class="flex-grow max-w-md w-full flex flex-col gap-xs">
+<div class="flex justify-between items-end">
+<span class="font-label-bold text-label-bold text-primary">Mastery: 65%</span>
+<span class="font-label-bold text-label-bold text-on-surface-variant">Next: Level 5</span>
+</div>
+<div class="h-4 w-full bg-surface-variant rounded-base overflow-hidden border border-outline-variant">
+<div class="h-full bg-gradient-to-r from-primary to-primary-container w-[65%] relative">
+<div class="absolute inset-0 bg-white/20" style="clip-path: polygon(0 0, 100% 0, 80% 100%, 0 100%);"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Main Side-by-Side Layout -->
+<div class="main-content">
+<!-- Left Column: Visual Simulation & Formulas -->
+<div class="space-y-lg">
+<!-- Immersive Gameplay Canvas -->
+<section class="relative h-[400px] w-full bg-surface-container rounded-lg border-4 border-surface-variant overflow-hidden shadow-[0_8px_0_0_rgba(228,226,222,1)]">
+<!-- Atmospheric Scenery -->
+<div class="absolute inset-x-0 bottom-24 h-40 opacity-10" style="background-image: repeating-linear-gradient(90deg, #414754 0, #414754 60px, transparent 60px, transparent 180px);"></div>
+<div class="absolute inset-x-0 bottom-24 h-24 opacity-20" style="background-image: repeating-linear-gradient(90deg, #414754 0, #414754 40px, transparent 40px, transparent 120px);"></div>
+<!-- Road/Track -->
+<div class="absolute inset-x-0 bottom-0 h-24 bg-[#333] border-t-4 border-surface-variant track-animate" id="gameTrack" style="background-image: linear-gradient(90deg, transparent 50%, rgba(255,255,255,0.1) 50%); background-size: 120px 100%;">
+<div class="h-1 bg-white/20 w-full absolute top-1/2 -translate-y-1/2 border-y border-white/5"></div>
+</div>
+<!-- Vehicle -->
+<div class="absolute bottom-12 left-24 w-36 h-16 transition-transform duration-1000 ease-in car-bounce" id="vehicle">
+<div class="relative w-full h-full" id="vehicleBody">
+<div class="relative w-full h-full bg-primary rounded-tr-xl rounded-tl-md border-2 border-on-primary-fixed-variant shadow-lg">
+<!-- Windows -->
+<div class="absolute top-2 left-4 w-16 h-6 bg-primary-fixed-dim rounded-sm opacity-60"></div>
+<!-- Wheels -->
+<div class="absolute -bottom-4 left-4 w-10 h-10 bg-on-surface rounded-full border-4 border-surface-variant">
+<div class="w-2 h-2 bg-white/20 rounded-full absolute top-1 left-1"></div>
+</div>
+<div class="absolute -bottom-4 right-8 w-10 h-10 bg-on-surface rounded-full border-4 border-surface-variant">
+<div class="w-2 h-2 bg-white/20 rounded-full absolute top-1 left-1"></div>
+</div>
+<!-- Thruster -->
+<div class="absolute -left-10 top-6 w-10 h-6 bg-secondary-container rounded-full blur-md opacity-0 transition-opacity" id="thruster"></div>
+</div>
+</div>
+</div>
+<!-- HUD Overlays -->
+<div class="absolute top-6 left-6 flex flex-col gap-4">
+<div class="bg-surface/90 backdrop-blur-sm px-md py-sm rounded-lg border-2 border-primary shadow-sm flex items-center gap-base">
+<span class="text-primary font-bold">u</span>
+<span class="font-headline-md text-headline-md text-on-surface" id="hudU">5 m/s</span>
+</div>
+<div class="bg-surface/90 backdrop-blur-sm px-md py-sm rounded-lg border-2 border-primary-container shadow-sm flex items-center gap-base">
+<span class="text-primary-container font-bold">a</span>
+<span class="font-headline-md text-headline-md text-on-surface" id="hudA">2 m/s²</span>
+</div>
+<div class="bg-surface/90 backdrop-blur-sm px-md py-sm rounded-lg border-2 border-tertiary shadow-sm flex items-center gap-base">
+<span class="text-tertiary font-bold">t</span>
+<span class="font-headline-md text-headline-md text-on-surface" id="hudT">4 s</span>
+</div>
+</div>
+</section>
+<!-- Formula Anchor Desktop (Wide) -->
+<div class="bg-surface-container-lowest p-lg rounded-lg border-2 border-surface-variant shadow-[0_4px_0_0_rgba(228,226,222,1)] flex items-center gap-xl">
+<div class="bg-primary-container/10 p-lg rounded-lg border-2 border-dashed border-primary-container shrink-0">
+<p class="font-headline-xl text-headline-xl text-primary">v = u + a·t</p>
+</div>
+<div>
+<h3 class="font-label-bold text-label-bold text-on-surface-variant tracking-widest uppercase mb-2">Formula Reference</h3>
+<p class="font-body-lg text-body-lg text-on-surface">
+<strong>Final velocity</strong> is the initial velocity plus the change caused by acceleration over time. Multiply the acceleration (a) by the time (t), then add the initial velocity (u).
+                    </p>
+</div>
+</div>
+</div>
+<!-- Right Column: Question & Input Panel -->
+<div class="sidebar space-y-md pb-md">
+<!-- Question Card -->
+<div class="bg-surface-container-lowest p-md lg:p-lg rounded-lg border-2 border-surface-variant shadow-[0_4px_0_0_rgba(228,226,222,1)] space-y-md">
+<div class="flex items-center gap-base">
+<span class="bg-secondary-container text-on-secondary-container px-sm py-xs rounded-base font-label-bold text-label-bold">SOLVE</span>
+<h2 class="font-headline-md text-headline-md text-on-surface" id="questionTitle">Find Final Velocity?</h2>
+</div>
+<p class="font-body-md text-on-surface-variant" id="questionText">Calculate the final velocity (v) of the vehicle shown in the simulation.</p>
+<!-- Input Display -->
+<div class="relative group">
+<div class="w-full h-24 bg-surface-container-high rounded-lg border-4 border-outline flex items-center justify-center font-headline-xl text-headline-xl text-primary transition-all" id="answerDisplay">
+<span class="min-w-[1ch]" id="typedValue">?</span>
+<span class="text-on-surface-variant font-label-bold ml-base">m/s</span>
+</div>
+</div>
+<!-- Numpad Integration -->
+<div class="grid grid-cols-3 gap-sm">
+<button class="bg-surface-container-low p-md rounded-lg font-headline-md border border-surface-variant bouncy-shadow-surface active-key" onclick="typeNum('1')">1</button>
+<button class="bg-surface-container-low p-md rounded-lg font-headline-md border border-surface-variant bouncy-shadow-surface active-key" onclick="typeNum('2')">2</button>
+<button class="bg-surface-container-low p-md rounded-lg font-headline-md border border-surface-variant bouncy-shadow-surface active-key" onclick="typeNum('3')">3</button>
+<button class="bg-surface-container-low p-md rounded-lg font-headline-md border border-surface-variant bouncy-shadow-surface active-key" onclick="typeNum('4')">4</button>
+<button class="bg-surface-container-low p-md rounded-lg font-headline-md border border-surface-variant bouncy-shadow-surface active-key" onclick="typeNum('5')">5</button>
+<button class="bg-surface-container-low p-md rounded-lg font-headline-md border border-surface-variant bouncy-shadow-surface active-key" onclick="typeNum('6')">6</button>
+<button class="bg-surface-container-low p-md rounded-lg font-headline-md border border-surface-variant bouncy-shadow-surface active-key" onclick="typeNum('7')">7</button>
+<button class="bg-surface-container-low p-md rounded-lg font-headline-md border border-surface-variant bouncy-shadow-surface active-key" onclick="typeNum('8')">8</button>
+<button class="bg-surface-container-low p-md rounded-lg font-headline-md border border-surface-variant bouncy-shadow-surface active-key" onclick="typeNum('9')">9</button>
+<button class="bg-surface-container-low p-md rounded-lg font-headline-md border border-surface-variant bouncy-shadow-surface active-key" onclick="typeNum('.')">.</button>
+<button class="bg-surface-container-low p-md rounded-lg font-headline-md border border-surface-variant bouncy-shadow-surface active-key" onclick="typeNum('0')">0</button>
+<button class="bg-surface-container-low p-md rounded-lg font-headline-md border border-surface-variant bouncy-shadow-surface active-key text-error" onclick="clearValue()">
+<span class="material-symbols-outlined">backspace</span>
+</button>
+</div>
+<!-- Actions -->
+<div class="flex flex-col gap-sm pt-2">
+<button class="bg-primary text-on-primary w-full py-md rounded-lg font-button-text text-button-text bouncy-shadow active-key flex items-center justify-center gap-base transition-colors hover:bg-primary-container" onclick="submitAnswer()">
+<span class="material-symbols-outlined">rocket_launch</span>
+                        SUBMIT ANSWER
+                    </button>
+<button class="bg-tertiary text-on-tertiary w-full py-sm rounded-lg font-label-bold text-label-bold border-b-4 border-[#004a1c] active:border-0 active:translate-y-1 transition-all">
+                        HINT (50 Gems)
+                    </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Success/Feedback Modal -->
+<div class="hidden fixed inset-0 z-[100] flex items-center justify-center px-container-margin" id="feedbackPanel">
+<div class="absolute inset-0 bg-on-surface/40 backdrop-blur-md"></div>
+<div class="relative bg-surface p-lg rounded-lg border-4 border-tertiary shadow-[0_8px_0_0_rgba(0,107,41,1)] w-full max-w-md transform scale-105">
+<div class="flex flex-col items-center text-center space-y-md">
+<div class="w-20 h-20 bg-tertiary text-on-tertiary rounded-full flex items-center justify-center animate-bounce">
+<span class="material-symbols-outlined text-5xl" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg text-tertiary" id="resultHeader">Correct! 4 m/s²</h2>
+<div class="bg-surface-container-high p-md rounded-lg w-full text-left space-y-sm">
+<p class="font-label-bold text-primary">STEP-BY-STEP SOLUTION:</p>
+<p class="text-body-md" id="stepVars">1. Variables: u=10, v=30, t=5</p>
+<p class="text-body-md" id="stepFormula">2. Formula: a = (30 - 10) / 5</p>
+<p class="text-body-md" id="stepResult">3. Result: 20 / 5 = 4</p>
+<p class="text-body-md font-bold text-tertiary" id="stepFinal">Final Result: 4 m/s²</p>
+</div>
+<button class="w-full bg-primary text-on-primary py-md rounded-lg font-button-text text-button-text bouncy-shadow active-key" onclick="nextQuestion()">
+                    NEXT CHALLENGE
+                </button>
+</div>
+</div>
+</div>
+</main>
+
+<script>
+    // Question bank — each entry is a different vehicle; solving for final velocity v = u + a*t
+    const questions = [
+        { vehicle: "car",        name: "Car",         u: 5,  a: 2, t: 4 },
+        { vehicle: "motorcycle", name: "Motorcycle",  u: 0,  a: 3, t: 5 },
+        { vehicle: "lorry",      name: "Lorry",       u: 8,  a: 1, t: 6 },
+        { vehicle: "bus",        name: "Bus",         u: 10, a: 2, t: 3 },
+        { vehicle: "van",        name: "Van",         u: 4,  a: 4, t: 2 },
+        { vehicle: "pickup",     name: "Pickup Truck",u: 6,  a: 3, t: 4 }
+    ];
+
+    // Vehicle markup templates. Each keeps the same soft-brutalist styling (thick borders,
+    // bright fills, chunky wheels) but varies size/shape so the object is recognizable.
+    const vehicleTemplates = {
+        car: {
+            wrapperClass: "absolute bottom-12 left-24 w-36 h-16 transition-transform duration-1000 ease-in car-bounce",
+            body: `
+                <div class="relative w-full h-full bg-primary rounded-tr-xl rounded-tl-md border-2 border-on-primary-fixed-variant shadow-lg">
+                    <div class="absolute top-2 left-4 w-16 h-6 bg-primary-fixed-dim rounded-sm opacity-60"></div>
+                    <div class="absolute -bottom-4 left-4 w-10 h-10 bg-on-surface rounded-full border-4 border-surface-variant"><div class="w-2 h-2 bg-white/20 rounded-full absolute top-1 left-1"></div></div>
+                    <div class="absolute -bottom-4 right-8 w-10 h-10 bg-on-surface rounded-full border-4 border-surface-variant"><div class="w-2 h-2 bg-white/20 rounded-full absolute top-1 left-1"></div></div>
+                    <div class="absolute -left-10 top-6 w-10 h-6 bg-secondary-container rounded-full blur-md opacity-0 transition-opacity" id="thruster"></div>
+                </div>`
+        },
+        motorcycle: {
+            wrapperClass: "absolute bottom-12 left-24 w-20 h-14 transition-transform duration-1000 ease-in car-bounce",
+            body: `
+                <div class="relative w-full h-full">
+                    <div class="absolute bottom-3 left-2 w-14 h-5 bg-secondary-container rounded-full border-2 border-on-secondary-fixed-variant shadow-lg"></div>
+                    <div class="absolute bottom-6 left-8 w-2 h-6 bg-on-surface rounded-full"></div>
+                    <div class="absolute bottom-6 right-2 w-2 h-8 bg-on-surface rounded-full"></div>
+                    <div class="absolute -bottom-2 left-0 w-8 h-8 bg-on-surface rounded-full border-4 border-surface-variant"><div class="w-1.5 h-1.5 bg-white/20 rounded-full absolute top-1 left-1"></div></div>
+                    <div class="absolute -bottom-2 right-0 w-8 h-8 bg-on-surface rounded-full border-4 border-surface-variant"><div class="w-1.5 h-1.5 bg-white/20 rounded-full absolute top-1 left-1"></div></div>
+                    <div class="absolute -left-8 top-4 w-8 h-5 bg-secondary-container rounded-full blur-md opacity-0 transition-opacity" id="thruster"></div>
+                </div>`
+        },
+        lorry: {
+            wrapperClass: "absolute bottom-12 left-24 w-56 h-24 transition-transform duration-1000 ease-in car-bounce",
+            body: `
+                <div class="relative w-full h-full flex items-end">
+                    <div class="relative w-36 h-16 bg-tertiary rounded-md border-2 border-on-tertiary-fixed-variant shadow-lg mr-1">
+                        <div class="absolute inset-2 border-2 border-on-tertiary/20 rounded-sm"></div>
+                        <div class="absolute top-1/2 left-2 right-2 h-0.5 bg-on-tertiary/20"></div>
+                    </div>
+                    <div class="relative w-16 h-14 bg-tertiary rounded-tr-lg rounded-tl-sm border-2 border-on-tertiary-fixed-variant shadow-lg">
+                        <div class="absolute top-2 left-2 w-9 h-5 bg-tertiary-fixed-dim rounded-sm opacity-60"></div>
+                    </div>
+                    <div class="absolute -bottom-4 left-6 w-10 h-10 bg-on-surface rounded-full border-4 border-surface-variant"><div class="w-2 h-2 bg-white/20 rounded-full absolute top-1 left-1"></div></div>
+                    <div class="absolute -bottom-4 left-[96px] w-10 h-10 bg-on-surface rounded-full border-4 border-surface-variant"><div class="w-2 h-2 bg-white/20 rounded-full absolute top-1 left-1"></div></div>
+                    <div class="absolute -bottom-4 right-6 w-10 h-10 bg-on-surface rounded-full border-4 border-surface-variant"><div class="w-2 h-2 bg-white/20 rounded-full absolute top-1 left-1"></div></div>
+                    <div class="absolute -left-10 top-8 w-10 h-6 bg-secondary-container rounded-full blur-md opacity-0 transition-opacity" id="thruster"></div>
+                </div>`
+        },
+        bus: {
+            wrapperClass: "absolute bottom-12 left-24 w-48 h-20 transition-transform duration-1000 ease-in car-bounce",
+            body: `
+                <div class="relative w-full h-full bg-primary-container rounded-lg border-2 border-on-primary-fixed-variant shadow-lg">
+                    <div class="absolute top-2 left-3 w-8 h-6 bg-primary-fixed-dim rounded-sm opacity-70"></div>
+                    <div class="absolute top-2 left-[56px] w-8 h-6 bg-primary-fixed-dim rounded-sm opacity-70"></div>
+                    <div class="absolute top-2 left-[100px] w-8 h-6 bg-primary-fixed-dim rounded-sm opacity-70"></div>
+                    <div class="absolute top-2 right-3 w-8 h-6 bg-primary-fixed-dim rounded-sm opacity-70"></div>
+                    <div class="absolute -bottom-4 left-6 w-10 h-10 bg-on-surface rounded-full border-4 border-surface-variant"><div class="w-2 h-2 bg-white/20 rounded-full absolute top-1 left-1"></div></div>
+                    <div class="absolute -bottom-4 right-6 w-10 h-10 bg-on-surface rounded-full border-4 border-surface-variant"><div class="w-2 h-2 bg-white/20 rounded-full absolute top-1 left-1"></div></div>
+                    <div class="absolute -left-10 top-7 w-10 h-6 bg-secondary-container rounded-full blur-md opacity-0 transition-opacity" id="thruster"></div>
+                </div>`
+        },
+        van: {
+            wrapperClass: "absolute bottom-12 left-24 w-32 h-20 transition-transform duration-1000 ease-in car-bounce",
+            body: `
+                <div class="relative w-full h-full bg-secondary rounded-lg border-2 border-on-secondary-fixed-variant shadow-lg">
+                    <div class="absolute top-2 left-3 w-10 h-6 bg-secondary-fixed-dim rounded-sm opacity-70"></div>
+                    <div class="absolute top-2 right-3 w-6 h-6 bg-secondary-fixed-dim rounded-sm opacity-70"></div>
+                    <div class="absolute -bottom-4 left-4 w-10 h-10 bg-on-surface rounded-full border-4 border-surface-variant"><div class="w-2 h-2 bg-white/20 rounded-full absolute top-1 left-1"></div></div>
+                    <div class="absolute -bottom-4 right-6 w-10 h-10 bg-on-surface rounded-full border-4 border-surface-variant"><div class="w-2 h-2 bg-white/20 rounded-full absolute top-1 left-1"></div></div>
+                    <div class="absolute -left-10 top-6 w-10 h-6 bg-secondary-container rounded-full blur-md opacity-0 transition-opacity" id="thruster"></div>
+                </div>`
+        },
+        pickup: {
+            wrapperClass: "absolute bottom-12 left-24 w-40 h-16 transition-transform duration-1000 ease-in car-bounce",
+            body: `
+                <div class="relative w-full h-full flex items-end">
+                    <div class="relative w-16 h-16 bg-primary rounded-tl-md rounded-tr-lg border-2 border-on-primary-fixed-variant shadow-lg">
+                        <div class="absolute top-2 left-2 w-9 h-5 bg-primary-fixed-dim rounded-sm opacity-60"></div>
+                    </div>
+                    <div class="relative w-20 h-10 bg-primary-container border-2 border-on-primary-fixed-variant rounded-sm ml-1">
+                        <div class="absolute inset-1 border border-on-primary-container/20 rounded-sm"></div>
+                    </div>
+                    <div class="absolute -bottom-4 left-4 w-10 h-10 bg-on-surface rounded-full border-4 border-surface-variant"><div class="w-2 h-2 bg-white/20 rounded-full absolute top-1 left-1"></div></div>
+                    <div class="absolute -bottom-4 right-6 w-10 h-10 bg-on-surface rounded-full border-4 border-surface-variant"><div class="w-2 h-2 bg-white/20 rounded-full absolute top-1 left-1"></div></div>
+                    <div class="absolute -left-10 top-6 w-10 h-6 bg-secondary-container rounded-full blur-md opacity-0 transition-opacity" id="thruster"></div>
+                </div>`
+        }
+    };
+
+    let currentValue = "";
+    let currentQuestionIndex = 0;
+
+    const typedValueEl = document.getElementById('typedValue');
+    const feedbackPanel = document.getElementById('feedbackPanel');
+    const gameTrack = document.getElementById('gameTrack');
+
+    function getAnswer(q) {
+        return q.u + q.a * q.t;
+    }
+
+    function renderVehicle(type) {
+        const tpl = vehicleTemplates[type] || vehicleTemplates.car;
+        const vehicle = document.getElementById('vehicle');
+        vehicle.className = tpl.wrapperClass;
+        vehicle.style.transform = "translateX(0)";
+        document.getElementById('vehicleBody').outerHTML = `<div class="relative w-full h-full" id="vehicleBody">${tpl.body}</div>`;
+    }
+
+    function loadQuestion(index) {
+        const q = questions[index];
+        currentValue = "";
+        updateDisplay();
+
+        // HUD values
+        document.getElementById('hudU').textContent = `${q.u} m/s`;
+        document.getElementById('hudA').textContent = `${q.a} m/s²`;
+        document.getElementById('hudT').textContent = `${q.t} s`;
+
+        // Question copy
+        document.getElementById('questionTitle').textContent = `Find Final Velocity?`;
+        document.getElementById('questionText').textContent = `Calculate the final velocity (v) of the ${q.name.toLowerCase()} shown in the simulation.`;
+        document.getElementById('lessonSubtitle').textContent = `Kinematics Unit • Lesson 4 of 5 • Question ${index + 1} of ${questions.length}`;
+
+        // Vehicle + track/animation reset
+        renderVehicle(q.vehicle);
+        gameTrack.classList.remove('track-animate');
+        const thruster = document.getElementById('thruster');
+        if (thruster) thruster.style.opacity = "0";
+    }
+
+    function typeNum(num) {
+        if (currentValue === "" && num === ".") {
+            currentValue = "0.";
+        } else if (currentValue.length < 5) {
+            currentValue += num;
+        }
+        updateDisplay();
+    }
+
+    function clearValue() {
+        currentValue = currentValue.slice(0, -1);
+        updateDisplay();
+    }
+
+    function updateDisplay() {
+        typedValueEl.textContent = currentValue === "" ? "?" : currentValue;
+        const display = document.getElementById('answerDisplay');
+        display.classList.toggle('border-primary', currentValue !== "");
+        display.classList.toggle('bg-primary/5', currentValue !== "");
+    }
+
+    function submitAnswer() {
+        const q = questions[currentQuestionIndex];
+        const answer = getAnswer(q);
+        if (parseFloat(currentValue) === answer) {
+            triggerSuccess(q, answer);
+        } else {
+            triggerShake();
+        }
+    }
+
+    function triggerSuccess(q, answer) {
+        const vehicle = document.getElementById('vehicle');
+        const thruster = document.getElementById('thruster');
+
+        thruster.style.opacity = "1";
+        vehicle.style.transform = "translateX(800px)";
+        gameTrack.classList.add('track-animate');
+
+        document.getElementById('resultHeader').textContent = `Correct! ${answer} m/s`;
+        document.getElementById('stepVars').textContent = `1. Variables: u=${q.u}, a=${q.a}, t=${q.t}`;
+        document.getElementById('stepFormula').textContent = `2. Formula: v = ${q.u} + (${q.a} × ${q.t})`;
+        document.getElementById('stepResult').textContent = `3. Result: ${q.u} + ${q.a * q.t} = ${answer}`;
+        document.getElementById('stepFinal').textContent = `Final Result: ${answer} m/s`;
+
+        setTimeout(() => {
+            feedbackPanel.classList.remove('hidden');
+        }, 800);
+    }
+
+    function triggerShake() {
+        const display = document.getElementById('answerDisplay');
+        display.classList.add('border-error', 'bg-error/5');
+        display.animate([
+            { transform: 'translateX(0px)' },
+            { transform: 'translateX(-10px)' },
+            { transform: 'translateX(10px)' },
+            { transform: 'translateX(0px)' }
+        ], { duration: 300 });
+
+        setTimeout(() => {
+            display.classList.remove('border-error', 'bg-error/5');
+        }, 1000);
+    }
+
+    function nextQuestion() {
+        feedbackPanel.classList.add('hidden');
+        currentQuestionIndex = (currentQuestionIndex + 1) % questions.length;
+        loadQuestion(currentQuestionIndex);
+    }
+
+    function resetLevel() {
+        currentQuestionIndex = 0;
+        feedbackPanel.classList.add('hidden');
+        loadQuestion(currentQuestionIndex);
+    }
+
+    // Initialize first question on load
+    loadQuestion(currentQuestionIndex);
+</script>
+</body></html>
