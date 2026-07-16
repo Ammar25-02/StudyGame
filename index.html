@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StudyGame — Physics Mini-Games</title>
+  <meta name="description" content="Free physics mini-games for Malaysian students: learn acceleration, velocity, and displacement by playing." />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: "Quicksand", "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: linear-gradient(160deg, #eef4ff 0%, #fdf6ec 100%);
+      color: #1f2a44;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 48px 20px;
+    }
+    header { text-align: center; max-width: 560px; }
+    h1 { font-size: 2.4rem; letter-spacing: -0.5px; }
+    h1 span { color: #0057bf; }
+    .subtitle { margin-top: 10px; color: #55627e; font-size: 1.05rem; line-height: 1.5; }
+    .games {
+      margin-top: 40px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      width: 100%;
+      max-width: 780px;
+    }
+    .game-card {
+      display: block;
+      background: #ffffff;
+      border: 2px solid #dfe7f5;
+      border-radius: 18px;
+      padding: 26px 22px;
+      text-decoration: none;
+      color: inherit;
+      box-shadow: 0 5px 0 0 #dfe7f5;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .game-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 9px 0 0 #c9d8f0;
+    }
+    .game-card .emoji { font-size: 2rem; }
+    .game-card h2 { margin-top: 12px; font-size: 1.25rem; }
+    .game-card p { margin-top: 8px; color: #55627e; font-size: 0.92rem; line-height: 1.5; }
+    .game-card .play {
+      display: inline-block;
+      margin-top: 16px;
+      background: #0057bf;
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 8px 18px;
+      border-radius: 999px;
+      box-shadow: 0 4px 0 0 #003c85;
+    }
+    footer { margin-top: 48px; color: #7b87a3; font-size: 0.9rem; text-align: center; }
+    footer a { color: #0057bf; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Study<span>Game</span></h1>
+    <p class="subtitle">Physics mini-games for Malaysian students — learn the basics of motion by playing, right in your browser.</p>
+  </header>
+
+  <main class="games">
+    <a class="game-card" href="Physics/Acceleration/code_1.html">
+      <div class="emoji">🚀</div>
+      <h2>Acceleration</h2>
+      <p>Motion Challenge: feel how speeding up and slowing down works.</p>
+      <span class="play">Play</span>
+    </a>
+    <a class="game-card" href="Physics/Velocity/velocity_1.html">
+      <div class="emoji">🏎️</div>
+      <h2>Velocity</h2>
+      <p>Master speed with direction — how fast, and which way?</p>
+      <span class="play">Play</span>
+    </a>
+    <a class="game-card" href="Physics/Displacement/displacement_1.html">
+      <div class="emoji">📍</div>
+      <h2>Displacement</h2>
+      <p>Distance vs. displacement — where did you really end up?</p>
+      <span class="play">Play</span>
+    </a>
+  </main>
+
+  <footer>
+    <p>Made by Muhammad Ammar • <a href="https://github.com/Ammar25-02/StudyGame" target="_blank" rel="noopener noreferrer">Source on GitHub</a></p>
+  </footer>
+</body>
+</html>
